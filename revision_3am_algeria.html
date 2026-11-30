@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>مراجعة 3 متوسط | الجزائر</title>
+<style>
+:root{--bg:#0b1224;--panel:#141f39;--panel2:#1b2948;--text:#f3f6ff;--muted:#aab6d2;--blue:#60a5fa;--green:#34d399;--line:#2a3a5e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b35,#080e1d 70%);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:26px 18px 20px;max-width:1000px;margin:auto}
+h1{font-size:26px;margin:0 0 8px}.sub{color:var(--muted);line-height:1.8;font-size:14px}
+.wrap{max-width:1000px;margin:auto;padding:0 14px 40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 18px}
+.stat,.subject{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat b{display:block;font-size:22px;color:var(--blue);margin-bottom:4px}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#263554;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#34d399);transition:width .2s}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+input,select{background:#101a31;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font:inherit;min-width:0}
+#search{flex:1;min-width:180px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.subject h2{font-size:18px;margin:0 0 12px;display:flex;justify-content:space-between;gap:8px}
+.count{font-size:12px;color:var(--muted);font-weight:normal}
+.lesson{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.lesson input{width:18px;height:18px;accent-color:var(--green);padding:0}
+.lesson.done .name{text-decoration:line-through;color:#8ea0c2}
+.name{font-size:14px;line-height:1.6}
+.video{color:#93c5fd;text-decoration:none;font-size:12px;white-space:nowrap}
+.video:hover{text-decoration:underline}
+.note{color:var(--muted);font-size:12px;line-height:1.8;margin:16px 2px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
+@media(max-width:480px){h1{font-size:22px}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:19px}.lesson{grid-template-columns:20px 1fr auto}.video{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 مراجعة السنة الثالثة متوسط</h1>
+  <div class="sub">الجزائر · تحضير لاختبار الأحد 6 ديسمبر 2026<br>علّم كل درس بعد ما تخلص الفيديو والمراجعة. تقدمك محفوظ على نفس الجهاز.</div>
+</header>
+<main class="wrap">
+  <section class="stats">
+    <div class="stat"><b id="doneCount">0</b><span>دروس مكتملة</span></div>
+    <div class="stat"><b id="totalCount">0</b><span>إجمالي الدروس</span></div>
+    <div class="stat"><b id="percent">0%</b><span>نسبة الإنجاز</span></div>
+  </section>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="ابحث عن مادة أو درس...">
+    <select id="filter"><option value="all">كل الدروس</option><option value="todo">غير المكتمل</option><option value="done">المكتمل</option></select>
+  </div>
+  <div class="subjects" id="subjects"></div>
+  <p class="note">ملاحظة مهمة: روابط «شاهد الشرح» تفتح بحث يوتيوب باسم الدرس والمستوى لتختار شرحًا مناسبًا وكاملًا. ترتيب التدرج قد يختلف بين المتوسطات. لم أتمكن من تأكيد التدرج الداخلي لمتوسطة سيدي خالد؛ القائمة أولية، والمواد الفنية والموسيقية والإعلام الآلي قد تختلف حسب تنظيم المؤسسة. أسئلة الاختبار القصيرة من إعداد الموقع للتدريب وليست منقولة حرفيًا من DzExams؛ رابط كل مادة يفتح بنك التمارين والاختبارات الأصلي.</p>
+  <footer>يعمل دون تسجيل دخول · يتم حفظ علامات الصح محليًا على هذا المتصفح</footer>
+</main>
+<script>
+const subjects = [
+ {name:"الرياضيات",icon:"📐",dz:"https://www.dzexams.com/ar/3am/mathematiques",lessons:[
+ ["الأعداد النسبية وتمثيلها ومقارنتها","ما إشارة العدد -5؟","سالبة","موجبة","معدومة",0],
+ ["العمليات على الكسور: الجمع والطرح","ما ناتج 1/2 + 1/4؟","2/6","3/4","1/8",1],
+ ["ضرب وقسمة الكسور والأعداد الناطقة","ناتج 2/3 × 3/4 هو؟","1/2","5/7","6/7",0],
+ ["مقلوب عدد غير معدوم وقسمة كسرين","مقلوب 5/7 هو؟","5/7","-7/5","7/5",2],
+ ["حالات تقايس مثلثين","إذا تساوت الأضلاع الثلاثة المتناظرة فالمثلثان؟","متقايسان","متوازيان","متشابهان فقط",0],
+ ["مستقيم المنتصفين","مستقيم المنتصفين في مثلث يوازي؟","الارتفاع","الضلع الثالث","منصف الزاوية",1],
+ ["خاصية طالس وتناسبية الأطوال","تُستعمل خاصية طالس لإيجاد؟","مساحة دائرة","أطوال متناسبة","حجم مكعب",1]
+ ]},
+ {name:"العلوم الفيزيائية",icon:"⚡",dz:"https://www.dzexams.com/ar/3am/physique",lessons:[
+ ["المادة وتحولاتها","التحول الكيميائي ينتج عنه؟","مواد جديدة","تغير الشكل فقط","تغير المكان",0],
+ ["الجملة الكيميائية والأفراد والأنواع","النوع الكيميائي هو مجموعة؟","أجسام متطابقة","أفراد كيميائية متماثلة","أجهزة",1],
+ ["التحولات الكيميائية ومعايير حدوثها","من دلائل حدوث تحول كيميائي؟","تغير لون أو انطلاق غاز","تغيير الوعاء","تقسيم جسم",0],
+ ["موازنة المعادلات الكيميائية","عند موازنة المعادلة نغيّر؟","الرموز الكيميائية","المعاملات فقط","نوع الذرات",1],
+ ["الاحتراق التام وغير التام","يحتاج الاحتراق إلى مادة؟","مساعدة فقط","قابلة للاحتراق ومؤكسد","ماء",1]
+ ]},
+ {name:"علوم الطبيعة والحياة",icon:"🧬",dz:"https://www.dzexams.com/ar/3am/sciences-naturelles",lessons:[
+ ["التغذية عند الإنسان","ما الوظيفة الأساسية للأغذية؟","تزويد الجسم بالطاقة والبناء","تغيير لون الدم","إيقاف التنفس",0],
+ ["الهضم وتحول الأغذية","أين يبدأ هضم النشاء؟","الفم","المعدة فقط","الأمعاء الغليظة",0],
+ ["الامتصاص المعوي","أين يتم معظم امتصاص المغذيات؟","المعدة","الأمعاء الدقيقة","المريء",1],
+ ["نقل المغذيات","ينقل الدم المغذيات نحو؟","خلايا الجسم","خارج الجسم فقط","الرئتين فقط",0],
+ ["التنفس والتبادلات الغازية","أي غاز يمتصه الجسم في الرئتين؟","ثاني أكسيد الكربون","الأكسجين","الآزوت فقط",1]
+ ]},
+ {name:"التاريخ والجغرافيا",icon:"🌍",dz:"https://www.dzexams.com/ar/3am/histoire-geographie",lessons:[
+ ["مراجعة مصطلحات وشخصيات الفصل الأول","ما فائدة الخط الزمني؟","ترتيب الأحداث زمنيا","قياس المسافات","تحديد المناخ",0],
+ ["الموقع والخصائص الجغرافية","تُستعمل الخريطة أساسا لتمثيل؟","المجال الجغرافي","التفاعلات الكيميائية","أعضاء الجسم",0],
+ ["السكان والموارد","الكثافة السكانية تعني؟","عدد السكان بالنسبة للمساحة","عدد المدن فقط","مساحة الدولة",0]
+ ]},
+ {name:"التربية الإسلامية",icon:"🕌",dz:"https://www.dzexams.com/ar/3am/tarbia-islamia",lessons:[
+ ["مراجعة أحكام التلاوة والقرآن","ما المقصود بالتدبر؟","فهم المعاني والتفكر فيها","سرعة القراءة","حفظ دون فهم",0],
+ ["العقيدة والإيمان","أركان الإيمان عددها؟","خمسة","ستة","سبعة",1],
+ ["الأخلاق والآداب الإسلامية","من أمثلة الأمانة؟","حفظ حقوق الآخرين","إضاعة الممتلكات","الغش",0]
+ ]},
+ {name:"التربية المدنية",icon:"⚖️",dz:"https://www.dzexams.com/ar/3am/tarbia-madania",lessons:[
+ ["المواطنة والحقوق والواجبات","المواطنة تجمع بين؟","الحقوق والواجبات","الحقوق فقط","الواجبات فقط",0],
+ ["الحياة الجماعية والمؤسسات","من سلوك المواطن الإيجابي؟","احترام القانون","إتلاف الممتلكات","رفض التعاون",0]
+ ]},
+ {name:"اللغة الإنجليزية",icon:"🇬🇧",dz:"https://www.dzexams.com/ar/3am/anglais",lessons:[
+ ["Present Simple","Choose: She ___ to school every day.","go","goes","going",1],
+ ["Present Continuous","Choose: They are ___ football now.","play","plays","playing",2],
+ ["Past Simple","Past of 'go' is?","goed","went","goes",1],
+ ["Reading comprehension and vocabulary","'Big' means?","large","tiny","short",0],
+ ["Writing a short paragraph","A sentence usually begins with?","a capital letter","a comma","a number",0]
+ ]},
+ {name:"الإعلام الآلي",icon:"💻",dz:"https://www.dzexams.com/ar/3am/informatique",lessons:[
+ ["مكونات الحاسوب","أي مما يلي وحدة إدخال؟","لوحة المفاتيح","الشاشة","السماعات",0],
+ ["نظام التشغيل والملفات","ما وظيفة نظام التشغيل؟","إدارة موارد الحاسوب","طباعة الورق فقط","زيادة حجم الشاشة",0],
+ ["معالجة النصوص","لحفظ ملف غالبا نستخدم؟","Ctrl + S","Ctrl + P","Ctrl + X",0]
+ ]},
+ {name:"التربية الفنية",icon:"🎨",dz:"https://www.dzexams.com/ar/3am/dessin",lessons:[
+ ["الألوان الأساسية","ما الألوان الأساسية في الرسم التقليدي؟","أحمر وأصفر وأزرق","أخضر وبنفسجي وبرتقالي","أبيض وأسود ورمادي",0],
+ ["التكوين والتوازن في العمل الفني","يقصد بالتوازن الفني؟","توزيع العناصر بشكل متناسق","تكبير عنصر واحد دائما","إلغاء الخلفية",0]
+ ]},
+ {name:"التربية الموسيقية",icon:"🎵",dz:"https://www.dzexams.com/ar/3am/musique",lessons:[
+ ["الإيقاع والنبض الموسيقي","الإيقاع ينظم؟","تعاقب الأزمنة الصوتية","ألوان اللوحة","حركة المرور",0],
+ ["العلامات الموسيقية","تُستخدم العلامات الموسيقية لتحديد؟","النغمات ومددها","الألوان","الأبعاد الهندسية",0]
+ ]}
+];
+const key="rev3am-progress-v2";
+let completed=JSON.parse(localStorage.getItem(key)||"{}");
+let quizState={};
+const root=document.getElementById("subjects");
+function lid(s,l){return s+"::"+l}
+function update(){
+ let total=0,done=0;
+ subjects.forEach(s=>s.lessons.forEach(l=>{total++;if(completed[lid(s.name,l[0])])done++}));
+ document.getElementById("doneCount").textContent=done;
+ document.getElementById("totalCount").textContent=total;
+ document.getElementById("percent").textContent=(total?Math.round(done/total*100):0)+"%";
+ document.getElementById("bar").style.width=(total?done/total*100:0)+"%";
+}
+function render(){
+ root.innerHTML="";
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const f=document.getElementById("filter").value;
+ subjects.forEach(s=>{
+  const lessons=s.lessons.filter(l=>{
+   const isDone=!!completed[lid(s.name,l[0])];
+   return (!q||(s.name+" "+l[0]).toLowerCase().includes(q))&&(f==="all"||(f==="done"&&isDone)||(f==="todo"&&!isDone));
+  });
+  if(!lessons.length)return;
+  const card=document.createElement("section");card.className="subject";
+  const h=document.createElement("h2");h.innerHTML=`<span>${s.icon} ${s.name}</span><span class="count">${lessons.filter(l=>completed[lid(s.name,l[0])]).length}/${lessons.length}</span>`;card.appendChild(h);
+  lessons.forEach(l=>{
+   const row=document.createElement("div");row.className="lesson"+(completed[lid(s.name,l[0])]?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!completed[lid(s.name,l[0])];cb.setAttribute("aria-label","تم إنجاز "+l[0]);
+   cb.addEventListener("change",()=>{completed[lid(s.name,l[0])]=cb.checked;localStorage.setItem(key,JSON.stringify(completed));render();update()});
+   const name=document.createElement("span");name.className="name";name.textContent=l[0];
+   const a=document.createElement("a");a.className="video";a.target="_blank";a.rel="noopener";a.textContent="▶ فيديو";
+   a.href="https://www.youtube.com/results?search_query="+encodeURIComponent("شرح "+l[0]+" السنة الثالثة متوسط الجزائر الفصل الأول أستاذ");
+   row.append(cb,name,a);card.appendChild(row);
+   const quiz=document.createElement("details");quiz.style.cssText="margin:0 0 8px 31px;color:#cbd5e1;font-size:13px";
+   const sum=document.createElement("summary");sum.textContent="📝 اختبر نفسك بعد الفيديو";sum.style.cursor="pointer";quiz.appendChild(sum);
+   const question=document.createElement("p");question.textContent=l[1];question.style.margin="10px 0 7px";quiz.appendChild(question);
+   const group="q"+Math.random().toString(36).slice(2);
+   l.slice(2,5).forEach((opt,i)=>{
+    const label=document.createElement("label");label.style.cssText="display:block;padding:7px;margin:4px 0;background:#1b2948;border-radius:8px";
+    const radio=document.createElement("input");radio.type="radio";radio.name=group;radio.value=i;radio.style.marginLeft="8px";
+    label.append(radio,document.createTextNode(opt));quiz.appendChild(label);
+   });
+   const result=document.createElement("div");result.style.margin="8px 0";
+   const check=document.createElement("button");check.textContent="تصحيح الإجابة";check.style.cssText="background:#2563eb;color:white;border:0;border-radius:8px;padding:9px 12px;font:inherit";
+   check.addEventListener("click",()=>{
+    const selected=quiz.querySelector('input[name="'+group+'"]:checked');
+    result.textContent=!selected?"اختار إجابة أولاً.":Number(selected.value)===l[5]?"✅ إجابة صحيحة.":"❌ مش صحيح، راجع الدرس وحاول مرة أخرى.";
+    result.style.color=selected&&Number(selected.value)===l[5]?"#34d399":"#fca5a5";
+    if(selected&&Number(selected.value)===l[5]){
+      completed[lid(s.name,l[0])]=true;
+      localStorage.setItem(key,JSON.stringify(completed));
+      cb.checked=true; row.classList.add("done"); update();
+    }
+   });
+   quiz.appendChild(check);quiz.appendChild(result);card.appendChild(quiz);
+  });
+  const source=document.createElement("a");source.href=s.dz;source.target="_blank";source.rel="noopener";source.className="video";source.textContent="📄 تمارين واختبارات المادة من DzExams";source.style.display="inline-block";source.style.marginTop="8px";card.appendChild(source);
+  root.appendChild(card);
+ });
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter").addEventListener("change",render);
+render();update();
+</script>
+</body>
+</html>
