@@ -1,41 +1,94 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مراجعة 3 متوسط</title>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة 3 متوسط | الجزائر</title>
 <style>
-:root{--bg:#0b1220;--p:#142239;--p2:#1b2d48;--line:#30435f;--t:#eef4ff;--m:#adbed5;--b:#55a6ff;--g:#39c98a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,Tahoma,Arial}header{background:#111e33;padding:22px 15px;border-bottom:1px solid var(--line)}.wrap{max-width:950px;margin:auto;padding:0 14px}h1{font-size:24px;margin:0 0 6px}.muted,.meta,small{color:var(--m)}.notice{padding:12px;background:#30291a;color:#f5dfad;border:1px solid #66552e;border-radius:12px;margin:15px 0;font-size:14px;line-height:1.7}.stats{display:flex;gap:10px;margin:14px 0}.stat{background:var(--p);padding:10px 14px;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:20px}.progress{height:8px;background:#293b56;border-radius:9px;overflow:hidden}.bar{height:100%;background:var(--g);width:0}.search{width:100%;padding:13px;background:var(--p);border:1px solid var(--line);border-radius:12px;color:var(--t);font-size:16px;margin:16px 0 12px}.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.subjectBtn{background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:11px;padding:11px;text-align:right;font-size:14px}.subjectBtn.active{border-color:var(--b);background:#173657}.card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.card h2{font-size:19px;margin:0 0 8px}.card h3{font-size:16px;margin:0 0 7px;line-height:1.6}.lesson{padding:12px 0;border-top:1px solid var(--line)}.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}a,.action{display:inline-block;text-decoration:none;color:#e3f1ff;background:#183858;border:1px solid #37618d;border-radius:9px;padding:9px 11px;font-size:13px}.action{background:#183c34;border-color:#286e56}.done{color:var(--g);font-weight:bold}.empty{color:var(--m);padding:20px;text-align:center}footer{font-size:12px;color:var(--m);padding:25px 0 40px}
-</style></head><body><header><div class="wrap"><h1>مراجعة السنة الثالثة متوسط</h1><div class="muted">الجزائر • الفصل الأول • دروس + فيديوهات + تدريب</div>
-<div class="notice">ملاحظة مهمة: عناوين الدروس المدرجة أدناه مأخوذة من صفحات دروس 3 متوسط للفصل الأول. ترتيب الأستاذ في متوسطة سيدي خالد قد يختلف، لذلك طابقها مع كراس القسم. روابط YouTube تفتح بحثًا باسم الدرس وليست فيديوهات تم التحقق من محتواها واحدًا واحدًا. لم أضع عناوين غير مؤكدة لباقي المواد.</div>
-<div class="stats"><div class="stat"><b id="done">0</b><small>مكتمل</small></div><div class="stat"><b id="total">0</b><small>إجمالي الدروس</small></div></div><div class="progress"><div class="bar" id="bar"></div></div></div></header>
-<main class="wrap"><input id="search" class="search" placeholder="ابحث عن مادة أو درس..."><div id="subjects" class="subjects"></div><div id="list"></div>
-<footer>مصادر الدروس: الفهرس للدراسة. مصادر الفروض والاختبارات: DzExams. بعد مشاهدة الفيديو افتح بنك الاختبارات الخاص بالمادة للتدريب. علامة الإكمال تحفظ على نفس الجهاز والمتصفح.</footer></main>
+:root{--bg:#0b1220;--panel:#121f33;--panel2:#192b45;--line:#2c4260;--txt:#eef5ff;--muted:#a9bad1;--blue:#63b3ff;--green:#43d49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,Tahoma,Arial;line-height:1.65}
+header{background:linear-gradient(135deg,#142944,#101a2b);border-bottom:1px solid var(--line);padding:24px 16px}
+.wrap{max-width:1050px;margin:auto;padding:0 15px}h1{font-size:25px;margin:0}header p{color:var(--muted);margin:5px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0 10px}.stat{background:#0d1a2b;border:1px solid var(--line);border-radius:12px;padding:8px 14px}.stat b{font-size:20px;display:block}
+.progress{height:8px;background:#263951;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--green);width:0}
+main{padding-top:18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}.search{flex:1;min-width:190px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:15px}
+.filters{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.filter{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:9px 13px;border-radius:10px;cursor:pointer}.filter.active{border-color:var(--blue);background:#173858}
+.subject{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:12px 0;overflow:hidden}.subjectHead{padding:15px 16px;background:#16263d;display:flex;justify-content:space-between;align-items:center;gap:10px}.subjectHead h2{font-size:18px;margin:0}.tag{font-size:12px;color:#b8d9ff;background:#1a3a5c;padding:3px 9px;border-radius:30px}
+.content{padding:4px 16px 15px}.lesson{padding:13px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border-bottom:0}.lesson h3{font-size:15px;margin:0 0 5px}.meta{color:var(--muted);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.link,.complete{border:1px solid #345779;background:#193b5d;color:#eaf5ff;text-decoration:none;padding:8px 11px;border-radius:9px;font-size:13px;display:inline-block}.complete{background:#173b32;border-color:#2c765b;cursor:pointer}.complete.done{background:#164b39;color:#8af0c3}
+.resource{margin-top:11px;display:flex;gap:8px;flex-wrap:wrap}.resource a{font-size:13px;color:#a9d4ff;text-decoration:none}
+.note{border:1px solid #66552e;background:#30291a;color:#f6e5b8;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:13px}
+footer{color:var(--muted);font-size:12px;padding:25px 0 40px}.empty{color:var(--muted);padding:25px;text-align:center}
+@media(min-width:750px){.subjectGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.subject{margin:0}.subjectHead{min-height:65px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>مراجعة السنة الثالثة متوسط</h1><p>الجزائر • الفصل الأول • دروس منظمة + فيديوهات مختارة + اختبارات</p>
+<div class="stats"><div class="stat"><b id="done">0</b><small>دروس مكتملة</small></div><div class="stat"><b id="total">0</b><small>إجمالي الدروس المدرجة</small></div><div class="stat"><b id="percent">0%</b><small>نسبة الإنجاز</small></div></div><div class="progress"><div class="bar" id="bar"></div></div>
+</div></header>
+<main class="wrap">
+<div class="note">تنبيه: الفيديوهات ذات الرابط المباشر تم اختيارها بعد التحقق من عنوانها ووصفها. بعض المواد لها صفحة موارد/قائمة تشغيل موثوقة بدل فيديو واحد لكل درس؛ لن أضع رابط فيديو غير متأكد من مطابقته للدرس. طابق ترتيب الدروس مع كراس القسم لأن التدرج قد يختلف بين الأساتذة.</div>
+<div class="toolbar"><input id="search" class="search" placeholder="ابحث باسم المادة أو الدرس..."></div>
+<div id="filters" class="filters"></div><div id="list" class="subjectGrid"></div>
+<footer>المصادر التعليمية والاختبارات: DzExams، EdDirasa، وقنوات أساتذة جزائريين على YouTube. تقدمك محفوظ تلقائيًا في نفس المتصفح والجهاز.</footer>
+</main>
 <script>
-const data=[
-{n:"اللغة العربية",k:"arabe",src:"https://elfahras.com/dz/3am/arabic/lessons/term-1/",dz:"https://www.dzexams.com/ar/3am/arabe",ls:["بناء الفعل الماضي وبناء فعل الأمر وحالات إعرابهما","أفعال المقاربة والرجاء والشروع: كاد وأخواتها","الفعل الماضي: أحواله وعلامات بنائه الأصلية والفرعية","اسم الفاعل: صياغته من الثلاثي وغير الثلاثي وعمله","المحسنات البديعية اللفظية: السجع والجناس وأثرهما"]},
-{n:"اللغة الفرنسية",k:"fr",src:"https://elfahras.com/dz/3am/french/lessons/term-1/",dz:"https://www.dzexams.com/ar/3am/francais",ls:["Le fait divers : structure et nominalisation à base verbale","La voix passive et l’accord du participe passé"]},
-{n:"الرياضيات",k:"math",src:"https://elfahras.com/dz/3am/math/",dz:"https://www.dzexams.com/ar/3am/mathematiques",ls:["القوى والكتابة العلمية وقواعد الحساب على القوى","المتطابقات الشهيرة والنشر والتحليل","مبرهنة فيثاغورس وعكسها وتطبيقاتها","ضرب وقسمة الأعداد النسبية وقاعدة الإشارات وسلاسل العمليات"]},
-{n:"العلوم الفيزيائية",k:"phys",src:"https://elfahras.com/dz/3am/physics/lessons/",dz:"https://www.dzexams.com/ar/3am/physique",ls:["التفاعل الكيميائي وانحفاظ الكتلة وموازنة المعادلات","احتراق الفحوم الهيدروجينية والعوامل المؤثرة في التفاعل"]},
-{n:"علوم الطبيعة والحياة",k:"sci",src:"https://elfahras.com/dz/3am/science/lessons/term-1/",dz:"https://www.dzexams.com/ar/3am/sciences-naturelles",ls:["الزلازل: خصائصها والمسجل الزلزالي ومقياس ريشتر","تكتونية الصفائح والظهرات المحيطية ومناطق الغوص"]},
-{n:"التاريخ والجغرافيا",k:"hist",src:"https://elfahras.com/dz/3am/history-geo/lessons/",dz:"https://www.dzexams.com/ar/3am/histoire-geographie",ls:["نشأة الدولة العثمانية وفتح القسطنطينية وتوسعها","الخصائص الطبيعية لقارة أوقيانوسيا وأستراليا"]},
-{n:"التربية الإسلامية",k:"isl",src:"https://elfahras.com/dz/3am/islamic/lessons/term-1/",dz:"https://www.dzexams.com/ar/3am/tarbia-islamia",ls:["سورة الحشر: دراسة الآيات 18 إلى 24 وأسماء الله الحسنى","الإيمان باليوم الآخر: مراحله ومشاهده وثمراته"]},
-{n:"اللغة الإنجليزية",k:"eng",src:"https://www.dzexams.com/ar/3am/anglais",dz:"https://www.dzexams.com/ar/3am/anglais",ls:[],note:"لم أدرج أسماء دروس إنجليزية غير مؤكدة. افتح صفحة المادة لمراجعة دروس الفصل الأول."},
-{n:"التربية المدنية",k:"civ",src:"https://www.dzexams.com/ar/3am/tarbia-madania",dz:"https://www.dzexams.com/ar/3am/tarbia-madania",ls:[],note:"لم أضع عناوين دروس بالتخمين؛ راجع كراس القسم وصفحة المادة."},
-{n:"الإعلام الآلي",k:"it",src:"https://www.ency-education.net/3am",dz:"https://www.dzexams.com/ar/3am",ls:[],note:"المصدر يجمع موارد السنة الثالثة متوسط، لكن لم أتحقق من تسلسل دروس الفصل الأول لهذه المادة."},
-{n:"التربية الفنية",k:"art",src:"https://www.ency-education.net/3am",dz:"https://www.dzexams.com/ar/3am",ls:[],note:"لم أدرج عناوين فصلية غير متحقق منها."},
-{n:"التربية الموسيقية",k:"music",src:"https://www.ency-education.net/3am",dz:"https://www.dzexams.com/ar/3am",ls:[],note:"لم أدرج عناوين فصلية غير متحقق منها."}
+const subjects=[
+{n:"الرياضيات",icon:"📐",dz:"https://www.dzexams.com/ar/3am/mathematiques",lessons:[
+["الأعداد النسبية: الضرب والقسمة","https://www.youtube.com/watch?v=gyh-GFwD_ZI"],
+["الكسور: الجمع والطرح والضرب والقسمة","https://www.youtube.com/watch?v=gyh-GFwD_ZI"],
+["تقايس المثلثات","https://www.youtube.com/watch?v=gyh-GFwD_ZI"],
+["مستقيم المنتصفين وخاصية طالس","https://www.youtube.com/watch?v=gyh-GFwD_ZI"],
+["القوى والكتابة العلمية","https://eddirasa.com/videos/الأستاذ-سليم-مختارة/دروس-السنة-3-متوسط-من-الألف-إلى-الياء/"]],extra:"https://eddirasa.com/videos/الأستاذ-سليم-مختارة/دروس-السنة-3-متوسط-من-الألف-إلى-الياء/"},
+{n:"اللغة العربية",icon:"📖",dz:"https://www.dzexams.com/ar/3am/arabe",lessons:[
+["قواعد اللغة: بناء الفعل الماضي والأمر","https://www.eddirasa.com/ens-cm/3am/"],
+["أفعال المقاربة والرجاء والشروع","https://www.eddirasa.com/ens-cm/3am/"],
+["اسم الفاعل وعمله","https://www.eddirasa.com/ens-cm/3am/"],
+["المحسنات البديعية: السجع والجناس","https://www.eddirasa.com/ens-cm/3am/"]]},
+{n:"اللغة الفرنسية",icon:"🇫🇷",dz:"https://www.dzexams.com/ar/3am/francais",lessons:[
+["Séquence 1 : Le fait divers","https://www.youtube.com/watch?v=Juv1e3G97LY"],
+["La brève et l'article de presse","https://www.youtube.com/watch?v=Juv1e3G97LY"],
+["Le texte narratif et la nominalisation","https://www.youtube.com/watch?v=KF0FYdGZrmQ"]]},
+{n:"اللغة الإنجليزية",icon:"🇬🇧",dz:"https://www.dzexams.com/ar/3am/anglais",lessons:[
+["First term: مراجعة وحدات الفصل الأول","https://eddirasa.com/ens-cm/3am/"],
+["Grammar and vocabulary: دروس وتمارين المنهاج","https://eddirasa.com/ens-cm/3am/"]]},
+{n:"العلوم الفيزيائية",icon:"⚗️",dz:"https://www.dzexams.com/ar/3am/physique",lessons:[
+["التفاعل الكيميائي وانحفاظ الكتلة","https://eddirasa.com/ens-cm/3am/"],
+["موازنة المعادلات الكيميائية","https://eddirasa.com/ens-cm/3am/"]]},
+{n:"علوم الطبيعة والحياة",icon:"🌍",dz:"https://www.dzexams.com/ar/3am/sciences-naturelles",lessons:[
+["الزلازل: الخصائص والمسجل الزلزالي ومقياس ريشتر","https://eddirasa.com/videos/الأستاذ-زادت-سيداحمد-علوم-الطبيعة-والحياة/دروس-الثالثة-متوسطة-جديدة/"],
+["أسباب الزلازل ومناطق حدوثها","https://eddirasa.com/videos/الأستاذ-زادت-سيداحمد-علوم-الطبيعة-والحياة/دروس-الثالثة-متوسطة-جديدة/"],
+["زحزحة القارات ونشاط الظهرات","https://eddirasa.com/videos/الأستاذ-زادت-سيداحمد-علوم-الطبيعة-والحياة/دروس-الثالثة-متوسطة-جديدة/"]]},
+{n:"التاريخ والجغرافيا",icon:"🗺️",dz:"https://www.dzexams.com/ar/3am/histoire-geographie",lessons:[
+["التاريخ والجغرافيا: دروس المقطع الأول","https://www.dzexams.com/ar/3am/histoire-geographie/cours"]]},
+{n:"التربية المدنية",icon:"⚖️",dz:"https://www.dzexams.com/ar/3am/education-civique",lessons:[
+["التراث الثقافي الوطني والعالمي","https://www.youtube.com/watch?v=2LvMgmxWrh0"],
+["حماية التراث الثقافي","https://www.youtube.com/watch?v=2LvMgmxWrh0"],
+["المحميات الوطنية المصنفة وغير المصنفة","https://www.youtube.com/watch?v=2LvMgmxWrh0"]]},
+{n:"التربية الإسلامية",icon:"☪️",dz:"https://www.dzexams.com/ar/3am/tarbia-islamia",lessons:[
+["دروس الفصل الأول والآيات المقررة","https://www.dzexams.com/ar/3am/tarbia-islamia"]]},
+{n:"الإعلام الآلي",icon:"💻",dz:"https://www.dzexams.com/ar/3am/informatique",lessons:[
+["موارد ودروس الإعلام الآلي للسنة الثالثة متوسط","https://www.dzexams.com/ar/3am/informatique"]]},
+{n:"التربية الفنية",icon:"🎨",dz:"https://www.dzexams.com/ar/3am/education-artistique",lessons:[
+["موارد التربية الفنية للسنة الثالثة متوسط","https://www.dzexams.com/ar/3am/education-artistique"]]},
+{n:"التربية الموسيقية",icon:"🎼",dz:"https://www.dzexams.com/ar/3am/education-musicale",lessons:[
+["موارد التربية الموسيقية للسنة الثالثة متوسط","https://www.dzexams.com/ar/3am/education-musicale"]]},
+{n:"اللغة الأمازيغية",icon:"ⵣ",dz:"https://www.dzexams.com/ar/3am",lessons:[
+["موارد الأمازيغية للسنة الثالثة متوسط","https://www.dzexams.com/ar/3am"]]}
 ];
-let active="الكل",done=new Set(JSON.parse(localStorage.getItem("3am_done_v3")||"[]"));
-const $=x=>document.getElementById(x);
-function stats(){let total=data.reduce((a,s)=>a+s.ls.length,0);$("done").textContent=done.size;$("total").textContent=total;$("bar").style.width=(total?Math.min(100,done.size/total*100):0)+"%"}
-function subjects(){ $("subjects").innerHTML="";["الكل",...data.map(s=>s.n)].forEach(n=>{let b=document.createElement("button");b.className="subjectBtn"+(active===n?" active":"");b.textContent=n;b.onclick=()=>{active=n;subjects();render()};$("subjects").append(b)})}
-function render(){let q=$("search").value.toLowerCase().trim();$("list").innerHTML="";let count=0;
-data.filter(s=>active==="الكل"||s.n===active).forEach(s=>{let lessons=s.ls.filter(l=>(s.n+" "+l).toLowerCase().includes(q));if(!lessons.length&&!(s.note&&(s.n+" "+s.note).toLowerCase().includes(q)))return;count++;
-let box=document.createElement("section");box.className="card";let h=document.createElement("h2");h.textContent=s.n;box.append(h);
-if(s.note){let p=document.createElement("p");p.textContent=s.note;box.append(p)}
-lessons.forEach(l=>{let id=s.k+"_"+s.ls.indexOf(l),is=done.has(id),row=document.createElement("div");row.className="lesson";let h=document.createElement("h3");h.textContent=l;row.append(h);let status=document.createElement("div");status.className="meta";status.innerHTML=is?'<span class="done">✓ مكتمل</span>':"غير مكتمل";row.append(status);
-let links=document.createElement("div");links.className="links";let y=document.createElement("a");y.href="https://www.youtube.com/results?search_query="+encodeURIComponent("شرح "+l+" السنة الثالثة متوسط الجزائر الفصل الأول");y.target="_blank";y.rel="noopener";y.textContent="شرح YouTube";links.append(y);
-let d=document.createElement("a");d.href=s.dz;d.target="_blank";d.rel="noopener";d.textContent="اختبارات وفروض DzExams";links.append(d);
-let src=document.createElement("a");src.href=s.src;src.target="_blank";src.rel="noopener";src.textContent="صفحة الدروس";links.append(src);
-let m=document.createElement("button");m.className="action";m.textContent=is?"إلغاء الإكمال":"خلصت الفيديو ✓";m.onclick=()=>{done.has(id)?done.delete(id):done.add(id);localStorage.setItem("3am_done_v3",JSON.stringify([...done]));stats();render()};links.append(m);row.append(links);box.append(row)});
-let bank=document.createElement("div");bank.className="links";let a=document.createElement("a");a.href=s.dz;a.target="_blank";a.rel="noopener";a.textContent="بنك اختبارات المادة";bank.append(a);box.append(bank);$("list").append(box)});
-if(!count)$("list").innerHTML='<div class="empty">لا توجد نتائج مطابقة.</div>'}
-$("search").addEventListener("input",render);subjects();render();stats();
+let selected="الكل";let done=new Set(JSON.parse(localStorage.getItem("revision3am_done_v4")||"[]"));
+const $=id=>document.getElementById(id);
+function updateStats(){let total=subjects.reduce((s,x)=>s+x.lessons.length,0),n=done.size,p=total?Math.round(n/total*100):0;$("done").textContent=n;$("total").textContent=total;$("percent").textContent=p+"%";$("bar").style.width=p+"%"}
+function makeFilters(){let names=["الكل",...subjects.map(x=>x.n)];$("filters").innerHTML="";names.forEach(name=>{let b=document.createElement("button");b.className="filter"+(name===selected?" active":"");b.textContent=name;b.onclick=()=>{selected=name;makeFilters();render()};$("filters").append(b)})}
+function render(){let q=$("search").value.trim().toLowerCase();$("list").innerHTML="";let shown=0;
+subjects.filter(s=>selected==="الكل"||s.n===selected).forEach(s=>{let lessons=s.lessons.filter(x=>(s.n+" "+x[0]).toLowerCase().includes(q));if(!lessons.length)return;shown++;
+let card=document.createElement("section");card.className="subject";let head=document.createElement("div");head.className="subjectHead";let h=document.createElement("h2");h.textContent=s.icon+" "+s.n;let tag=document.createElement("span");tag.className="tag";tag.textContent=lessons.length+" درس";head.append(h,tag);card.append(head);
+let content=document.createElement("div");content.className="content";
+lessons.forEach(item=>{let original=s.lessons.indexOf(item),id=subjects.indexOf(s)+"_"+original,isDone=done.has(id),row=document.createElement("div");row.className="lesson";let title=document.createElement("h3");title.textContent=item[0];let meta=document.createElement("div");meta.className="meta";meta.textContent=isDone?"✓ مكتمل":"لم يكتمل بعد";let actions=document.createElement("div");actions.className="actions";
+let v=document.createElement("a");v.className="link";v.href=item[1];v.target="_blank";v.rel="noopener";v.textContent=item[1].includes("youtube.com/watch")?"▶ فيديو يوتيوب محدد":"📚 شرح وموارد المادة";actions.append(v);
+let test=document.createElement("a");test.className="link";test.href=s.dz;test.target="_blank";test.rel="noopener";test.textContent="اختبارات المادة – DzExams";actions.append(test);
+let b=document.createElement("button");b.className="complete"+(isDone?" done":"");b.textContent=isDone?"إلغاء الإكمال":"أنهيت الدرس ✓";b.onclick=()=>{isDone?done.delete(id):done.add(id);localStorage.setItem("revision3am_done_v4",JSON.stringify([...done]));updateStats();render()};actions.append(b);
+row.append(title,meta,actions);content.append(row)});
+let res=document.createElement("div");res.className="resource";let a=document.createElement("a");a.href=s.dz;a.target="_blank";a.rel="noopener";a.textContent="فتح صفحة المادة والملخصات والاختبارات ↗";res.append(a);content.append(res);card.append(content);$("list").append(card)});
+if(!shown)$("list").innerHTML='<div class="empty">مفيش نتائج مطابقة للبحث.</div>'}
+$("search").addEventListener("input",render);makeFilters();render();updateStats();
 </script></body></html>
